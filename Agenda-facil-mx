@@ -1,0 +1,118 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
+
+export default function AsesoriaTramites() {
+  const [form, setForm] = useState({
+    nombre: "",
+    telefono: "",
+    tramite: "",
+    mensaje: "",
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    alert("Solicitud enviada (modo demo). Aquí conectarías WhatsApp o tu CRM.");
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col justify-center"
+      >
+        <h1 className="text-3xl md:text-4xl font-bold mb-4">
+          Asesoría Profesional en Trámites
+        </h1>
+        <p className="text-gray-600 mb-6">
+          Te ayudamos con citas de pasaporte, visa americana y otros trámites.
+          Evita errores y ahorra tiempo con asesoría personalizada.
+        </p>
+
+        <div className="grid gap-4">
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-4">
+              <h2 className="font-semibold text-lg">✔ Citas de Pasaporte</h2>
+              <p className="text-sm text-gray-600">
+                Gestión completa y acompañamiento paso a paso.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-4">
+              <h2 className="font-semibold text-lg">✔ Visa Americana</h2>
+              <p className="text-sm text-gray-600">
+                Llenado de formulario DS-160 y programación de citas.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl shadow-md">
+            <CardContent className="p-4">
+              <h2 className="font-semibold text-lg">✔ Otros Trámites</h2>
+              <p className="text-sm text-gray-600">
+                RFC, CURP, asesoría básica administrativa.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </motion.div>
+
+      <motion.div
+        initial={{ opacity: 0, x: 30 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        <Card className="rounded-2xl shadow-xl">
+          <CardContent className="p-6">
+            <h2 className="text-xl font-semibold mb-4">
+              Solicita Información
+            </h2>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <Input
+                placeholder="Nombre completo"
+                name="nombre"
+                value={form.nombre}
+                onChange={handleChange}
+                required
+              />
+              <Input
+                placeholder="Teléfono"
+                name="telefono"
+                value={form.telefono}
+                onChange={handleChange}
+                required
+              />
+              <Input
+                placeholder="Tipo de trámite"
+                name="tramite"
+                value={form.tramite}
+                onChange={handleChange}
+                required
+              />
+              <Textarea
+                placeholder="Mensaje adicional"
+                name="mensaje"
+                value={form.mensaje}
+                onChange={handleChange}
+              />
+              <Button className="w-full rounded-2xl">
+                Enviar Solicitud
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}
